@@ -173,7 +173,7 @@ int ptpip_connect(struct PtpRuntime *r, const char *addr, int port, int extra_tm
 
 	int fd = create_socket(r, addr, port, extra_tmout);
 	if (fd < 0) {
-		ptp_error_log(r, "Timed out, trying again...");
+		ptp_error_log(r, "Failed to create socket, trying again");
 		usleep(500 * 1000);
 		fd = create_socket(r, addr, port, extra_tmout);
 	}
@@ -206,6 +206,7 @@ int ptpip_connect_events(struct PtpRuntime *r, const char *addr, int port) {
 
 int ptpip_connect_video(struct PtpRuntime *r, const char *addr, int port) {
 	int fd = create_socket(r, addr, port, 3);
+	set_nonblocking_io(fd, 1);
 	struct PtpCommPriv *b = init_comm(r);
 	if (fd > 0) {
 		b->vidfd = fd;
