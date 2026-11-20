@@ -109,8 +109,8 @@ static int create_socket(struct PtpRuntime *r, const char *addr, int port, long 
 
 	if (connect(sockfd, (struct sockaddr*)&sa, sizeof(sa)) < 0) {
 		if (errno != EINPROGRESS) {
+			ptp_verbose_log(r, "Failed to connect to socket %d\n", errno);
 			close(sockfd);
-			ptp_verbose_log(r, "Failed to connect to socket\n");
 			return -1;
 		}
 	}
