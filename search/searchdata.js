@@ -8,7 +8,7 @@ var indexSectionsWithContent =
   5: "p",
   6: "p",
   7: "bdeiops",
-  8: "eflmpst"
+  8: "flst"
 };
 
 var indexSectionNames =
