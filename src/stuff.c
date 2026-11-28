@@ -20,6 +20,7 @@ int ptp_list_devices(void) {
 		printf("  Model friendly name: '%s'\n", list->devices[i].name);
 	}
 
+	ptpusb_free_device_list(list);
 	ptp_close(r);
 
 	return 0;
