@@ -37,5 +37,15 @@ int ptpusb_get_status(struct PtpRuntime *r) {
     return -1;
 }
 
+struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
+    return NULL;
+}
+
+void ptpusb_free_device_list(struct PtpDeviceList *e) {}
+
+int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
+    return -1;
+}
+
 // shouldn't be called in normal circumstances
 int ptp_device_connect_from_libusb_handle(struct PtpRuntime *r, void *dev) { abort(); }
