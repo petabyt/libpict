@@ -11,6 +11,12 @@ int ptp_device_close(struct PtpRuntime *r) {
     return -1;
 }
 
+struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
+    return NULL;
+}
+
+void ptpusb_free_device_list(struct PtpDeviceList *list) {}
+
 int ptp_device_reset(struct PtpRuntime *r) {
     return -1;
 }
