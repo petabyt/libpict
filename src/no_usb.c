@@ -15,6 +15,11 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
     return NULL;
 }
 
+
+int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
+    return -1;
+}
+
 void ptpusb_free_device_list(struct PtpDeviceList *list) {}
 
 int ptp_device_reset(struct PtpRuntime *r) {
