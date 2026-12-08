@@ -164,7 +164,7 @@ int ptpusb_read_all_packets(struct PtpRuntime *r) {
 			ptp_panic("illegal connection type");
 		}
 		if (rc == PTP_CLOSED) {
-			ptp_error_log(r, "Connection closed");
+			ptp_error_log(r, "Connection closed\n");
 			return rc;
 		} else if (rc < 0 && r->wait_for_response) {
 			ptp_error_log(r, "Response error %d, trying again\n", rc);

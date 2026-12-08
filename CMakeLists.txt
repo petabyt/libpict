@@ -1,4 +1,5 @@
 # cmake -G Ninja -B build -DPTP_INCLUDE_EXAMPLES=ON -DPTP_INCLUDE_VCAM_TEST=ON -DPTP_INCLUDE_CLI=ON
+# spatch --sp-file mutex.cocci --no-includes src/*.c test/*.c
 cmake_minimum_required(VERSION 3.15)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -13,7 +14,6 @@ option(PTP_INCLUDE_VCAM_TEST "Use vcam backend instead of libusb" OFF)
 option(PTP_INCLUDE_BIND "Include optional bind.c" ON)
 option(PTP_NO_USB "Compile src/no_usb.c in place of libusb/libwpd" OFF)
 option(PTP_NO_TCP "Compile no_ip.c in place of TCP code" OFF)
-#option(PTP_INCLUDE_WINDOWS_TEST "Pull in libwpd and test windows compilation" OFF)
 
 set(PICT_CORE
     src/operations.c
