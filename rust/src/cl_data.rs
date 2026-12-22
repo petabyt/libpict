@@ -58,7 +58,6 @@ pub struct PtpObjectInfo {
     pub keywords: [c_char; 64],
 }
 
-/// The C flexible array member starts at `data`; storage must be allocated separately.
 #[repr(C)]
 pub struct PtpEnumerationForm {
     pub length: u16,
@@ -104,9 +103,6 @@ pub struct PtpMlLvInfo { pub lv_pitch: u32, pub lv_width: u32, pub lcd_palette: 
 #[repr(C)]
 pub struct PtpMlLvHeader { pub digic: u8, pub v1: u8, pub v2: u8, pub v3: u8 }
 
-// These are C enum constants, not Rust enums: a Rust enum cannot represent
-// arbitrary values that C callers may pass. The headers do not pass these enums
-// as function parameters or store them in structs.
 pub const PTP_ML_BMP_LV_GET_FRAME: c_int = 0;
 pub const PTP_ML_BMP_LV_GET_SPEC: c_int = 1;
 pub const PTP_CHDK_Version: c_int = 0;
