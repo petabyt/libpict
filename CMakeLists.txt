@@ -1,4 +1,5 @@
 # cmake -G Ninja -B build -DPTP_INCLUDE_EXAMPLES=ON -DPTP_INCLUDE_VCAM_TEST=ON -DPTP_INCLUDE_CLI=ON
+# /usr/x86_64-w64-mingw32/mingw.cmake
 # spatch --sp-file mutex.cocci --no-includes src/*.c test/*.c
 cmake_minimum_required(VERSION 3.15)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -14,6 +15,7 @@ option(PTP_INCLUDE_VCAM_TEST "Use vcam backend instead of libusb" OFF)
 option(PTP_INCLUDE_BIND "Include optional bind.c" ON)
 option(PTP_NO_USB "Compile src/no_usb.c in place of libusb/libwpd" OFF)
 option(PTP_NO_TCP "Compile no_ip.c in place of TCP code" OFF)
+option(PTP_USE_WPD_CPP "Use the standalone Windows WPD backend" OFF)
 
 set(PICT_CORE
     src/operations.c
@@ -85,6 +87,10 @@ elseif(UNIX AND PTP_USE_LIBUSB AND NOT PTP_NO_USB)
     endif()
     list(APPEND PICT_CORE src/libusb.c)
 elseif(WIN32 AND NOT PTP_NO_USB)
+  if(PTP_USE_WPD_CPP)
+    list(APPEND PICT_CORE src/wpd.cpp)
+    set(PICT_LIBS -lole32 -loleaut32 -lportabledeviceguids -lws2_32)
+  else()
     list(APPEND PICT_CORE src/libwpd.c)
     if(NOT TARGET wpd_static)
         include(FetchContent)
@@ -92,6 +98,7 @@ elseif(WIN32 AND NOT PTP_NO_USB)
         FetchContent_MakeAvailable(libwpd)
     endif()
     set(PICT_LIBS wpd_static -lws2_32)
+  endif()
 endif()
 
 add_library(libpict STATIC ${PICT_CORE} ${PLATFORM_LIB_FILES})

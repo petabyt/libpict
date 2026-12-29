@@ -21,32 +21,28 @@
 #define CLIENT_REVISION		0
 
 // Polyfill for MinGW
-#ifndef WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITHOUT_DATA_PHASE
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_GET_SUPPORTED_VENDOR_OPCODES, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 11);
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITHOUT_DATA_PHASE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 12);
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITH_DATA_TO_READ, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 13);
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITH_DATA_TO_WRITE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 14);
-DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_END_DATA_TRANSFER, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 15);
-DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_GET_VENDOR_EXTENSION_DESCRIPTION, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 16);
-DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_READ_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 17);
-DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_WRITE_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 18);
+DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_END_DATA_TRANSFER, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 17);
+DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_GET_VENDOR_EXTENSION_DESCRIPTION, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 18);
+DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_READ_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 15);
+DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_WRITE_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 16);
 
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPERATION_CODE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1001);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPERATION_PARAMS, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1002);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_RESPONSE_CODE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1003);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_RESPONSE_PARAMS, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1004);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1005);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPTIMAL_TRANSFER_BUFFER_SIZE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1006);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1007);
+DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1007);
+DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPTIMAL_TRANSFER_BUFFER_SIZE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1013);
+DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1006);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_READ, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1008);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_READ, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1009);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_WRITE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1010);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_WRITTEN, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1011);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1012);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_VENDOR_OPCODE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1013);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_VENDOR_OPERATION_CODES, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1014);
-DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_VENDOR_EXTENSION_DESCRIPTION, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1015);
-#endif
+DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_VENDOR_OPERATION_CODES, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1005);
 
 struct PtpCommPriv {
 	IPortableDevice *pDevice;
@@ -127,27 +123,40 @@ int ptp_comm_init(struct PtpRuntime *r) {
 
 	if (r->comm_priv != NULL) return 0;
 
+	r->comm_priv = (struct PtpCommPriv *)calloc(1, sizeof(struct PtpCommPriv));
+	if (!r->comm_priv) { return PTP_OUT_OF_MEM; }
+
 	HRESULT hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
-	if (hr != S_OK) {
+	if (FAILED(hr)) {
 		ptp_error_log(r, "Couldn't coinitialize hr=%d err=%d\n", hr, GetLastError());
+		free(r->comm_priv);
+		r->comm_priv = NULL;
 		return 1;
 	}
-
-	r->comm_priv = (struct PtpCommPriv *)calloc(1, sizeof(struct PtpCommPriv));
 	
 	return 0;
 }
 
 void ptp_comm_deinit(struct PtpRuntime *r) {
-	// ...
+	if (!r->comm_priv) return;
+	ptp_device_close(r);
+	CoUninitialize();
+	free(r->comm_priv);
+	r->comm_priv = NULL;
 }
 
 int ptp_device_close(struct PtpRuntime *r) {
 	struct PtpCommPriv *priv = r->comm_priv;
+	if (!priv) return 0;
 	HRESULT hr = 0;
 	if (priv->pDevice != NULL) hr = priv->pDevice->Close();
-	if (priv->pDevValues != NULL) hr |= priv->pDevValues->Clear();
-	if (priv->spResults != NULL) hr |= priv->spResults->Clear();
+	if (priv->pDevice) { priv->pDevice->Release(); priv->pDevice = NULL; }
+	if (priv->pDevValues) { priv->pDevValues->Release(); priv->pDevValues = NULL; }
+	if (priv->spResults) { priv->spResults->Release(); priv->spResults = NULL; }
+	if (priv->pClientInformation) { priv->pClientInformation->Release(); priv->pClientInformation = NULL; }
+	free(priv->device_path); priv->device_path = NULL;
+	r->io_kill_switch = 1;
+	r->operation_kill_switch = 1;
 
 	if (FAILED(hr)) {
 		ptp_error_log(r, "Failed to close the device\n");
@@ -169,6 +178,7 @@ int ptpusb_get_status(struct PtpRuntime *r) {
 	if (h == INVALID_HANDLE_VALUE) {
 		return -1;
 	}
+	CloseHandle(h);
 	return 0;
 }
 
@@ -177,7 +187,7 @@ int ptp_device_reset(struct PtpRuntime *r) {
 }
 
 struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
-	ptp_comm_init(r);
+	if (ptp_comm_init(r)) return NULL;
 	//struct PtpCommPriv *priv = (struct PtpCommPriv *)r->comm_priv;
 	ptp_mutex_lock(r);
 
@@ -197,22 +207,35 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
 	hr = pPortableDeviceManager->GetDevices(NULL, &mNumDevices);
 	if (FAILED(hr)) {
 		ptp_error_log(r, "Error getting devices length\n");
+		pPortableDeviceManager->Release();
 		ptp_mutex_unlock(r);
 		return NULL;
 	}
 
 	ptp_error_log(r, "Detected %d devices.\n", mNumDevices);
+	if (mNumDevices == 0) {
+		pPortableDeviceManager->Release();
+		ptp_mutex_unlock(r);
+		return (struct PtpDeviceList *)calloc(1, sizeof(struct PtpDeviceList));
+	}
 
-	wchar_t **deviceIDs = (wchar_t **)malloc(sizeof(wchar_t *) * mNumDevices);
+	wchar_t **deviceIDs = (wchar_t **)calloc(mNumDevices, sizeof(wchar_t *));
+	if (!deviceIDs) { pPortableDeviceManager->Release(); ptp_mutex_unlock(r); return NULL; }
 
 	hr = pPortableDeviceManager->GetDevices(deviceIDs, &mNumDevices);
 	if (FAILED(hr)) {
 		ptp_error_log(r, "Error getting devices\n");
+		free(deviceIDs);
+		pPortableDeviceManager->Release();
 		ptp_mutex_unlock(r);
 		return NULL;
 	}
 
-	struct PtpDeviceList *ptplist = calloc(1, sizeof(struct PtpDeviceList) + (sizeof(struct PtpDeviceEntry) * mNumDevices));
+	struct PtpDeviceList *ptplist = (struct PtpDeviceList *)calloc(1, sizeof(struct PtpDeviceList) + (sizeof(struct PtpDeviceEntry) * mNumDevices));
+	if (!ptplist) {
+		for (unsigned int i = 0; i < mNumDevices; i++) CoTaskMemFree(deviceIDs[i]);
+		free(deviceIDs); pPortableDeviceManager->Release(); ptp_mutex_unlock(r); return NULL;
+	}
 	for (unsigned int i = 0; i < mNumDevices; i++) {
 		struct LibWPDDescriptor d = {};
 		int rc = wpd_parse_io_path(deviceIDs[i], &d);
@@ -224,32 +247,38 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
 		ptplist->n_devices++;
 		entry->product_id = d.product_id;
 		entry->vendor_id = d.vendor_id;
-		entry->device_handle_ptr = deviceIDs[i];
+		entry->device_handle_ptr = _wcsdup(deviceIDs[i]);
+		if (!entry->device_handle_ptr) ptplist->n_devices--;
 	}
 
 	for (unsigned int i = 0; i < mNumDevices; i++) {
 		CoTaskMemFree(deviceIDs[i]);
 	}
 	free(deviceIDs);
+	pPortableDeviceManager->Release();
 
 	ptp_mutex_unlock(r);
-	return new_list;
+	return ptplist;
 }
 
 int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
+	if (!entry || !entry->device_handle_ptr || ptp_comm_init(r)) return PTP_OPEN_FAIL;
 	ptp_mutex_lock(r);
 	struct PtpCommPriv *priv = r->comm_priv;
-
-	wchar_t *deviceId = (wchar_t *)entry->device_handle_ptr;
-
-	if (deviceId == NULL) return PTP_NO_DEVICE;
-
-	priv->device_path = _wcsdup(deviceId);
-
-	LPCWSTR wszPnPDeviceID = deviceId;
-
+	LPCWSTR wszPnPDeviceID = (const wchar_t *)entry->device_handle_ptr;
+	IPortableDeviceValues *&pClientInformation = priv->pClientInformation;
+	IPortableDeviceContent *content = NULL;
+	IPortableDeviceProperties *properties = NULL;
+	IPortableDeviceValues *values = NULL;
+	ULONG type = 0;
 	HRESULT hr = S_OK;
-	IPortableDeviceValues *pClientInformation = NULL;
+	int rc = PTP_OPEN_FAIL;
+	if (priv->pDevice) {
+		ptp_mutex_unlock(r);
+		return rc;
+	}
+	priv->device_path = _wcsdup(wszPnPDeviceID);
+	if (!priv->device_path) goto done;
 
 	hr = CoCreateInstance(
 		CLSID_PortableDeviceValues,
@@ -258,35 +287,13 @@ int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 		IID_IPortableDeviceValues,
 		(VOID**)&pClientInformation
 	);
-	if (hr) {
-		ptp_error_log(r, "Failed to create portable devices");
-		return hr;
-	}
+	if (FAILED(hr)) goto fail;
 
-	if (FAILED(pClientInformation->SetStringValue(WPD_CLIENT_NAME, L"libpict"))) {
-		ptp_error_log(r, "Failed to set WPD_CLIENT_NAME: %d\n", GetLastError());
-		return 1;
-	}
-
-	if (FAILED(pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_MAJOR_VERSION, CLIENT_MAJOR_VER))) {
-		ptp_error_log(r, "Failed to set WPD_CLIENT_MAJOR_VERSION: %d\n", GetLastError());
-		return 1;
-	}
-
-	if (FAILED(pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_MINOR_VERSION, CLIENT_MINOR_VER))) {
-		ptp_error_log(r, "Failed to set WPD_CLIENT_MINOR_VERSION: %d\n", GetLastError());
-		return 1;
-	}
-
-	if (FAILED(pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_REVISION, CLIENT_REVISION))) {
-		ptp_error_log(r, "Failed to set WPD_CLIENT_REVISION: %d\n", GetLastError());
-		return 1;
-	}
-
-	if (FAILED(pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_SECURITY_QUALITY_OF_SERVICE, SECURITY_IMPERSONATION))) {
-		ptp_error_log(r, "Failed to set WPD_CLIENT_SECURITY_QUALITY_OF_SERVICE: %d\n", GetLastError());
-		return 1;
-	}
+	if (FAILED(hr = pClientInformation->SetStringValue(WPD_CLIENT_NAME, L"libpict"))) goto fail;
+	if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_MAJOR_VERSION, CLIENT_MAJOR_VER))) goto fail;
+	if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_MINOR_VERSION, CLIENT_MINOR_VER))) goto fail;
+	if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_REVISION, CLIENT_REVISION))) goto fail;
+	if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_SECURITY_QUALITY_OF_SERVICE, SECURITY_IMPERSONATION))) goto fail;
 
 	hr = CoCreateInstance(
 		CLSID_PortableDeviceFTM,
@@ -295,74 +302,59 @@ int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 		IID_IPortableDevice,
 		(VOID**)&priv->pDevice
 	);
-	if (hr) {
-		ptp_error_log(r, "Failed to create portable device\n");
-		return 1;
-	}
+	if (FAILED(hr)) goto fail;
 
 	hr = priv->pDevice->Open(wszPnPDeviceID, pClientInformation);
 	if (hr == E_ACCESSDENIED) {
 		// Attempt to open for read-only access
-		pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_DESIRED_ACCESS, GENERIC_READ);
+		if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_DESIRED_ACCESS, GENERIC_READ))) goto fail;
 		hr = priv->pDevice->Open(wszPnPDeviceID, pClientInformation);
 	}
-
-	if (FAILED(hr)) {
-		ptp_error_log(r, "Failed to open device %X\n", hr);
-		return 1;
-	}
-
-	priv->pClientInformation = pClientInformation;
-
-	// TODO:
-	//HANDLE handle = CreateEvent(nullptr, false, false, nullptr);
-
-	ptp_error_log(r, "Opened device %ls\n", wszPnPDeviceID);
-
-	ULONG type = 0;
-	{
-		IPortableDeviceContent *content;
-		hr = priv->pDevice->Content(&content);
-		if (hr) { ptp_error_log(r, "content fail\n"); return -1; }
-
-		IPortableDeviceProperties *properties;
-		hr = content->Properties(&properties);
-		if (hr) { ptp_error_log(r, "properties fail (%d)\n", hr); return -1; }
-
-		IPortableDeviceKeyCollection *keys = NULL;
-		IPortableDeviceValues *values = NULL;
-		properties->GetValues(WPD_DEVICE_OBJECT_ID, keys, &values);
-
-		hr = values->GetUnsignedIntegerValue(WPD_DEVICE_TYPE, &type);
-		if (hr) {
-			ptp_error_log(r, "WPD_DEVICE_TYPE not found\n");
-			return -1;
-		}
-		ptp_verbose_log(r, "Device type: %d\n", type);
-
-		values->Release();
-		properties->Release();
-		content->Release();
-	}
-
+	if (FAILED(hr)) goto fail;
+	hr = priv->pDevice->Content(&content);
+	if (FAILED(hr)) goto fail;
+	hr = content->Properties(&properties);
+	if (FAILED(hr)) goto fail;
+	hr = properties->GetValues(WPD_DEVICE_OBJECT_ID, NULL, &values);
+	if (FAILED(hr)) goto fail;
+	hr = values->GetUnsignedIntegerValue(WPD_DEVICE_TYPE, &type);
+	if (FAILED(hr)) goto fail;
 	// WPD_DEVICE_TYPE_GENERIC could be an unrecognized camera
 	if (type == WPD_DEVICE_TYPE_CAMERA || type == WPD_DEVICE_TYPE_GENERIC) {
 		r->io_kill_switch = 0;
 		r->operation_kill_switch = 0;
-		ptp_mutex_unlock(r);
-		return 0;
+		rc = 0;
+	} else {
+		ptp_verbose_log(r, "Device is not a camera! (%d)\n", type);
 	}
-
-	ptp_verbose_log(r, "Device is not a camera! (%d)\n", type);
-
+	goto done;
+fail:
+	ptp_verbose_log(r, "Failed to open WPD device (%08lx)\n", (unsigned long)hr);
+done:
+	if (values) values->Release();
+	if (properties) properties->Release();
+	if (content) content->Release();
+	if (rc) ptp_device_close(r);
 	ptp_mutex_unlock(r);
-	return PTP_OPEN_FAIL;
+	return rc;
 }
 
 int ptp_device_connect(struct PtpRuntime *r) {
-	// TODO
-	return PTP_NO_DEVICE;
+	if (!r->io_kill_switch) return PTP_IO_ERR;
+	struct PtpDeviceList *list = ptpusb_device_list(r);
+	if (!list) return PTP_IO_ERR;
+	int rc = PTP_NO_DEVICE;
+	for (unsigned int i = 0; i < list->n_devices; i++) {
+		rc = ptp_device_open(r, &list->devices[i]);
+		if (!rc) break;
+	}
+	ptpusb_free_device_list(list);
+	return rc;
 }
+
+int ptp_read_int(struct PtpRuntime *r, void *to, unsigned int length) { return 0; }
+int ptp_cmd_write(struct PtpRuntime *r, void *to, unsigned int length) { return PTP_IO_ERR; }
+int ptp_cmd_read(struct PtpRuntime *r, void *to, unsigned int length) { return PTP_IO_ERR; }
 
 void ptpusb_free_device_list(struct PtpDeviceList *list) {
 	for (unsigned int i = 0; i < list->n_devices; i++) {
@@ -373,6 +365,7 @@ void ptpusb_free_device_list(struct PtpDeviceList *list) {
 
 static int wpd_prep_command(struct PtpRuntime *r, PROPERTYKEY type, struct PtpCommand *cmd) {
 	struct PtpCommPriv *priv = r->comm_priv;
+	if (priv->pDevValues) priv->pDevValues->Release();
 	priv->pDevValues = nullptr;
 	HRESULT hr = CoCreateInstance(
 		CLSID_PortableDeviceValues,
@@ -380,6 +373,7 @@ static int wpd_prep_command(struct PtpRuntime *r, PROPERTYKEY type, struct PtpCo
 		CLSCTX_INPROC_SERVER,
 		IID_PPV_ARGS(&priv->pDevValues)
 	);
+	if (FAILED(hr)) return hr;
 
 	hr |= priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, type.fmtid);
 	hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, type.pid);
@@ -405,14 +399,14 @@ static int wpd_prep_command(struct PtpRuntime *r, PROPERTYKEY type, struct PtpCo
 		PROPVARIANT param = { };
 		param.vt = VT_UI4;
 		param.ulVal = cmd->params[i];
-		spMtpParams->Add(&param);
+		hr = spMtpParams->Add(&param);
+		if (FAILED(hr)) { spMtpParams->Release(); return hr; }
 	}
 
 	hr = priv->pDevValues->SetIPortableDevicePropVariantCollectionValue(WPD_PROPERTY_MTP_EXT_OPERATION_PARAMS, spMtpParams);
-	if (SUCCEEDED(hr)) {
-		ptp_error_log(r, "Set parameters\n");
-	} else {
+	if (FAILED(hr)) {
 		ptp_error_log(r, "Error setting parameters\n");
+		spMtpParams->Release();
 		return hr;
 	}
 
@@ -422,145 +416,151 @@ static int wpd_prep_command(struct PtpRuntime *r, PROPERTYKEY type, struct PtpCo
 }
 
 // Send the required "completion" command
+static HRESULT wpd_send_command(struct PtpCommPriv *priv) {
+	if (priv->spResults) priv->spResults->Release();
+	priv->spResults = NULL;
+	HRESULT hr = priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
+	HRESULT status = S_OK;
+	if (SUCCEEDED(hr)) hr = priv->spResults->GetErrorValue(WPD_PROPERTY_COMMON_HRESULT, &status);
+	return FAILED(hr) ? hr : status;
+}
+
 static int send_finished_command(struct PtpRuntime *r, struct PtpCommand *cmd, wchar_t *pwszContext) {
 	struct PtpCommPriv *priv = r->comm_priv;
-	priv->spResults->Release();
 	priv->pDevValues->Clear();
 
 	HRESULT hr = priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_END_DATA_TRANSFER.fmtid);
 	hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, WPD_COMMAND_MTP_EXT_END_DATA_TRANSFER.pid);
 	hr |= priv->pDevValues->SetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, pwszContext);
 
-	hr |= priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
-	if (SUCCEEDED(hr)) {
-		ptp_error_log(r, "Sent the completion command.\n");
-	} else {
+	if (SUCCEEDED(hr)) hr = wpd_send_command(priv);
+	if (FAILED(hr)) {
 		ptp_error_log(r, "Failed to send the completion command\n");
 		return -1;
 	}
 
-	priv->spResults->GetErrorValue(WPD_PROPERTY_COMMON_HRESULT, &hr);
-	if (FAILED(hr)) {
-		ptp_error_log(r, "Completion command failed: %X\n", hr);
-		return -1;
-	}
-
-	IPortableDevicePropVariantCollection *params;
+	IPortableDevicePropVariantCollection *params = NULL;
+	cmd->param_length = 0;
 	hr = priv->spResults->GetIPortableDevicePropVariantCollectionValue(WPD_PROPERTY_MTP_EXT_RESPONSE_PARAMS, &params);
 	if (FAILED(hr)) {
-		ptp_error_log(r, "Failed to get response params\n");
+		ptp_verbose_log(r, "No response params\n");
 	} else {
-		DWORD params_count;
+		DWORD params_count = 0;
 		params->GetCount(&params_count);
 
 		PROPVARIANT prop;
 		cmd->param_length = (int)params_count;
 		for (DWORD i = 0; i < params_count; i++) {
-			params->GetAt(i, &prop);
+			if (i >= 5) break;
+			if (FAILED(params->GetAt(i, &prop))) { params->Release(); return -1; }
 			cmd->params[i] = prop.ulVal;
 			PropVariantClear(&prop);
 		}
+		if (cmd->param_length > 5) cmd->param_length = 5;
+		params->Release();
 	}
 
 	DWORD dwResponseCode = 0;
 	hr = priv->spResults->GetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_RESPONSE_CODE, &dwResponseCode);
 	if (FAILED(hr)) {
 		ptp_error_log(r, "Failed to get response code %X\n", hr);
-		dwResponseCode = 0x2000;
+		return -1;
 	}
-	ptp_error_log(r, "Return code: 0x%x\n", dwResponseCode);
+	ptp_verbose_log(r, "Return code: 0x%x\n", dwResponseCode);
 	cmd->code = (int)dwResponseCode;
 	return 0;
 }
 
-static uint32_t wpd_get_optimal_data_size(struct PtpRuntime *r) {
+static int wpd_get_data_size(struct PtpRuntime *r, uint32_t *size) {
 	struct PtpCommPriv *priv = r->comm_priv;
-	ULONG cbOptimalDataSize = 0;
-	HRESULT hr = priv->spResults->GetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, &cbOptimalDataSize);
-	if (FAILED(hr)) {
-		ptp_error_log(r, "Failed to get WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE\n");
-	}
-	ptp_error_log(r, "Optimal data size: %d\n", cbOptimalDataSize);
-	return cbOptimalDataSize;
+	ULONGLONG total = 0;
+	HRESULT hr = priv->spResults->GetUnsignedLargeIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, &total);
+	if (FAILED(hr) || (total != 0xffffffffULL && total > 0x7fffffc0ULL)) return -1;
+	*size = (uint32_t)total;
+	return 0;
 }
 
-static int wpd_receive_do_data(struct PtpRuntime *r, struct PtpCommand *cmd, uint8_t *buffer, int length) {
+static int wpd_receive_do_data(struct PtpRuntime *r, struct PtpCommand *cmd, uint32_t expected) {
 	struct PtpCommPriv *priv = r->comm_priv;
 	wchar_t *pwszContext = NULL;
-	priv->spResults->GetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, &pwszContext);
-
-	HRESULT hr = priv->pDevValues->Clear();
-	hr |= priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_READ_DATA.fmtid);
-	hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, WPD_COMMAND_MTP_EXT_READ_DATA.pid);
-	hr |= priv->pDevValues->SetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, pwszContext);
-	hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_READ, length);
-	hr |= priv->pDevValues->SetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, buffer, length);
-
-	hr = priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
-	if (FAILED(hr)) {
-		ptp_error_log(r, "Failed to receive data");
-		return -1;
+	uint32_t total = 0;
+	bool unknown = expected == 0xffffffffu;
+	ULONG chunk = 0;
+	int rc = -1;
+	HRESULT hr = priv->spResults->GetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, &pwszContext);
+	if (FAILED(hr)) return -1;
+	if (unknown) {
+		if (FAILED(priv->spResults->GetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_OPTIMAL_TRANSFER_BUFFER_SIZE, &chunk)) || !chunk)
+			chunk = PTP_DEFAULT_SIZE;
 	}
+	while (unknown || total < expected) {
+		ULONG request = unknown ? chunk : expected - total;
+		if ((uint64_t)total + request > 0x7fffffc0u || ptp_buffer_resize(r, (size_t)total + request + 44)) goto done;
+		uint8_t *buffer = r->data + 12 + total;
+		hr = priv->pDevValues->Clear();
+		hr |= priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_READ_DATA.fmtid);
+		hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, WPD_COMMAND_MTP_EXT_READ_DATA.pid);
+		hr |= priv->pDevValues->SetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, pwszContext);
+		hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_READ, request);
+		hr |= priv->pDevValues->SetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, buffer, request);
+		if (FAILED(hr) || FAILED(wpd_send_command(priv))) goto done;
 
-	priv->spResults->GetErrorValue(WPD_PROPERTY_COMMON_HRESULT, &hr);
-	if (hr) {
-		ptp_error_log(r, "Failed to finish command (%X)\n", hr);
-		return -1;
+		BYTE *bufferOut = NULL;
+		ULONG cbBytesRead = 0;
+		hr = priv->spResults->GetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, &bufferOut, &cbBytesRead);
+		if (FAILED(hr) || cbBytesRead > request) { CoTaskMemFree(bufferOut); goto done; }
+		if (cbBytesRead) memcpy(buffer, bufferOut, cbBytesRead);
+		CoTaskMemFree(bufferOut);
+		total += cbBytesRead;
+		if (!cbBytesRead || (unknown && cbBytesRead < request)) break;
 	}
-
-	BYTE *bufferOut = NULL;
-	ULONG cbBytesRead = 0;
-	hr = priv->spResults->GetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, &bufferOut, &cbBytesRead);
-	if (hr) {
-		ptp_error_log(r, "Failed to get data\n");
-		return -1;
-	}
-
-	ptp_error_log(r, "Read %d bytes\n", cbBytesRead);
-
-	memcpy(buffer, bufferOut, cbBytesRead);
-
-	hr = send_finished_command(r, cmd, pwszContext);
-	if (hr) return hr;
-
+	if (!send_finished_command(r, cmd, pwszContext) && (unknown || total == expected)) rc = total;
+done:
 	CoTaskMemFree(pwszContext);
-
-	return cbBytesRead;
+	return rc;
 }
 
-int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
-	if (r->io_kill_switch) return PTP_IO_ERR;
+extern "C" int ptpusb_send_packet(struct PtpRuntime *r, unsigned int length) {
+	if (r->io_kill_switch || length < 12) return PTP_IO_ERR;
 	struct PtpCommPriv *priv = r->comm_priv;
 	if (priv == NULL) return PTP_IO_ERR;
 
 	struct PtpBulkContainer *bulk = (struct PtpBulkContainer *)(r->data);
-	if (bulk->code == PTP_OC_OpenSession || bulk->code == PTP_OC_CloseSession) {
+	uint32_t transaction = bulk->transaction;
+	uint16_t command_code = bulk->code;
+	if (bulk->type == PTP_PACKET_TYPE_COMMAND && (bulk->code == PTP_OC_OpenSession || bulk->code == PTP_OC_CloseSession)) {
+		// WPD owns the real session. This response and its ID are local to libpict.
+		bulk->length = 12;
+		bulk->type = PTP_PACKET_TYPE_RESPONSE;
+		bulk->code = PTP_RC_OK;
+		bulk->transaction = transaction;
+		r->data_filled_length = 12;
 		return length;
 	}
 
 	struct PtpCommand cmd;
 	cmd.code = bulk->code;
-	cmd.param_length = ptp_get_param_length(r);
+	cmd.param_length = bulk->type == PTP_PACKET_TYPE_COMMAND ? (length - 12) / 4 : 0;
+	if (cmd.param_length > 5) return PTP_IO_ERR;
 	for (unsigned int i = 0; i < cmd.param_length; i++) {
-		cmd.params[i] = ptp_get_param(r, i);
+		cmd.params[i] = bulk->params[i];
 	}
 
 	if (bulk->type == PTP_PACKET_TYPE_COMMAND) {	
 		if (r->data_phase_length) {
-			priv->spResults = NULL;
 			HRESULT hr = wpd_prep_command(r, WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITH_DATA_TO_WRITE, &cmd);
 			if (FAILED(hr)) {
 				ptp_error_log(r, "Failed to prep command\n");
 				return -1;
 			}
 
-			hr = priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, length);
+			hr = priv->pDevValues->SetUnsignedLargeIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, r->data_phase_length);
 			if (FAILED(hr)) {
 				ptp_error_log(r, "Failed to set data size\n");
 				return -1;
 			}
 
-			hr = priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
+			hr = wpd_send_command(priv);
 			if (FAILED(hr)) {
 				ptp_error_log(r, "Failed to send command\n");
 				return -1;
@@ -568,99 +568,67 @@ int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
 		
 			r->data_phase_length = 0;
 		} else {
-			priv->spResults = NULL;
 			HRESULT hr = wpd_prep_command(r, WPD_COMMAND_MTP_EXT_EXECUTE_COMMAND_WITH_DATA_TO_READ, &cmd);
 			if (FAILED(hr)) {
 				ptp_error_log(r, "Failed to prep command\n");
 				return -1;
 			}
-			hr = priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
+			hr = wpd_send_command(priv);
 			if (FAILED(hr)) {
 				ptp_error_log(r, "Failed to send command\n");
 				return -1;
 			}
 
-			uint32_t payload_size = wpd_get_optimal_data_size(r);
-			const int max_packet_minus_payload_size = 12 + 12;
-			if (payload_size > (r->data_length - max_packet_minus_payload_size)) {
-				ptp_buffer_resize(r, payload_size + max_packet_minus_payload_size);
-				bulk = (struct PtpBulkContainer *)(r->data);
-			}
+			uint32_t payload_size;
+			if (wpd_get_data_size(r, &payload_size)) return PTP_IO_ERR;
 
 			// Receive the PTP response
-			payload_size = wpd_receive_do_data(r, &cmd, r->data + 12, r->data_length - 12 - 12);
+			int received = wpd_receive_do_data(r, &cmd, payload_size);
+			if (received < 0) return PTP_IO_ERR;
+			payload_size = received;
 
 			// Place data packet and cmd packet in the out buffer
 			struct PtpBulkContainer *out_cmd = (struct PtpBulkContainer *)(r->data);
 			out_cmd->length = 12 + payload_size;
 			out_cmd->type = PTP_PACKET_TYPE_DATA;
-			out_cmd->code = cmd.code;
-			out_cmd->transaction = bulk->transaction + 1;
-			length = 12 + payload_size;
+			out_cmd->code = command_code;
+			out_cmd->transaction = transaction;
 
 			// Place the response packet 12 bytes
-			struct PtpBulkContainer *resp = (struct PtpBulkContainer *)(r->data + length);
-			resp->length = 12;
+			struct PtpBulkContainer *resp = (struct PtpBulkContainer *)(r->data + out_cmd->length);
+			resp->length = 12 + cmd.param_length * 4;
 			resp->type = PTP_PACKET_TYPE_RESPONSE;
 			resp->code = cmd.code;
-			resp->transaction = bulk->transaction + 1;
-			length += 12;
+			resp->transaction = transaction;
+			for (unsigned int i = 0; i < cmd.param_length; i++) resp->params[i] = cmd.params[i];
+			r->data_filled_length = out_cmd->length + resp->length;
 		}
 
 		return length;
 	} else if (bulk->type == PTP_PACKET_TYPE_DATA) {
-		cmd.param_length = 0;
-
 		wchar_t *pwszContext = NULL;
-		priv->spResults->GetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, &pwszContext);
+		if (!priv->spResults || FAILED(priv->spResults->GetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, &pwszContext))) return PTP_IO_ERR;
 
-		priv->pDevValues->Clear();
-
-		HRESULT hr = priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_WRITE_DATA.fmtid);
-		if (FAILED(hr)) { ptp_error_log(r, "FAILED X\n"); return -1; }
-		hr = priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, WPD_COMMAND_MTP_EXT_WRITE_DATA.pid);
-		if (FAILED(hr)) { ptp_error_log(r, "FAILED Y\n"); return -1; }
-		hr = priv->pDevValues->SetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, pwszContext);
-		if (FAILED(hr)) { ptp_error_log(r, "FAILED Z\n"); return -1; }
-		hr = priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_WRITE, length);
-		if (FAILED(hr)) { ptp_error_log(r, "FAILED A\n"); return -1; }
-		hr = priv->pDevValues->SetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, ptp_get_payload(r), length - 12);
-		if (FAILED(hr)) {
-			ptp_error_log(r, "Failed to set data properties\n");
-			return -1;
-		}
-
-		hr = priv->pDevice->SendCommand(0, priv->pDevValues, &priv->spResults);
-		if (SUCCEEDED(hr)) {
-			hr = priv->spResults->GetErrorValue(WPD_PROPERTY_COMMON_HRESULT, &hr);
-			if (SUCCEEDED(hr)) {
-				ptp_error_log(r, "Successfully sent data\n");
-			} else {
-				ptp_error_log(r, "Failed to send data\n");
-				return -1;
-			}
-		} else {
-			ptp_error_log(r, "Failed to send data\n");
-			return -1;
-		}
-
+		HRESULT hr = priv->pDevValues->Clear();
+		hr |= priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_WRITE_DATA.fmtid);
+		hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_COMMON_COMMAND_ID, WPD_COMMAND_MTP_EXT_WRITE_DATA.pid);
+		hr |= priv->pDevValues->SetStringValue(WPD_PROPERTY_MTP_EXT_TRANSFER_CONTEXT, pwszContext);
+		hr |= priv->pDevValues->SetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_TO_WRITE, length - 12);
+		hr |= priv->pDevValues->SetBufferValue(WPD_PROPERTY_MTP_EXT_TRANSFER_DATA, r->data + 12, length - 12);
+		if (SUCCEEDED(hr)) hr = wpd_send_command(priv);
 		DWORD cbBytesWritten = 0;
-		hr = priv->spResults->GetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_WRITTEN, &cbBytesWritten);
-
-		ptp_verbose_log(r, "Sent %d bytes\n", cbBytesWritten);
-
-		hr = send_finished_command(r, &cmd, pwszContext);
-		if (hr) return hr;
-
+		if (SUCCEEDED(hr)) hr = priv->spResults->GetUnsignedIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_NUM_BYTES_WRITTEN, &cbBytesWritten);
+		if (SUCCEEDED(hr) && send_finished_command(r, &cmd, pwszContext)) hr = E_FAIL;
 		CoTaskMemFree(pwszContext);
+		if (FAILED(hr) || cbBytesWritten != length - 12) return PTP_IO_ERR;
 
-		r->data_phase_length = 0; // Data was sent
-
-		bulk->length = 12;
+		r->data_phase_length = 0;
+		bulk->length = 12 + cmd.param_length * 4;
 		bulk->type = PTP_PACKET_TYPE_RESPONSE;
 		bulk->code = cmd.code;
-		bulk->transaction = r->transaction + 1;
-		
+		bulk->transaction = transaction;
+		for (unsigned int i = 0; i < cmd.param_length; i++) bulk->params[i] = cmd.params[i];
+		r->data_filled_length = bulk->length;
 		return length;
 	} else {
 		return PTP_IO_ERR;
@@ -669,7 +637,6 @@ int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
 	return 0;
 }
 
-int ptp_receive_all_packets(struct PtpRuntime *r) {
-	// ptp_send_packet does everything
+extern "C" int ptpusb_read_all_packets(struct PtpRuntime *r) {
 	return 0;
 }

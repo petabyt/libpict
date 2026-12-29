@@ -6,7 +6,8 @@
 #include <stdint.h>
 #include <libpict.h>
 
-int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
+__attribute__((weak))
+int ptpusb_send_packet(struct PtpRuntime *r, unsigned int length) {
 	if (r->comm_dump != NULL) {
 		fwrite(r->data, 1, length, r->comm_dump);
 	}
@@ -14,14 +15,7 @@ int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
 	while (1) {
 		unsigned max = length - sent;
 		if (max > r->max_packet_size) max = r->max_packet_size;
-		int rc;
-		if (r->connection_type == PTP_USB) {
-			rc = ptp_cmd_write(r, r->data + sent, max);
-		} else if (r->connection_type == PTP_IP_USB) {
-			rc = ptpip_cmd_write(r, r->data + sent, max);
-		} else {
-			ptp_panic("illegal connection_type");
-		}
+		int rc = ptp_cmd_write(r, r->data + sent, max);
 
 		if (rc < 0) {
 			ptp_verbose_log(r, "%s: %d\n", __func__, rc);
@@ -38,6 +32,45 @@ int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
 			r->data_filled_length = sent;
 			return (int)sent;
 		}
+	}
+}
+
+int ptpip_send_packet(struct PtpRuntime *r, unsigned int length) {
+	if (r->comm_dump != NULL) {
+		fwrite(r->data, 1, length, r->comm_dump);
+	}
+	unsigned int sent = 0;
+	while (1) {
+		unsigned max = length - sent;
+		if (max > r->max_packet_size) max = r->max_packet_size;
+		int rc = ptpip_cmd_write(r, r->data + sent, max);
+
+		if (rc < 0) {
+			ptp_verbose_log(r, "%s: %d\n", __func__, rc);
+			r->data_filled_length = 0;
+			return PTP_IO_ERR;
+		}
+
+		sent += rc;
+
+		if (sent > length) {
+			ptp_panic("BUG: Sent too many bytes (?)");
+		} else if (sent == length) {
+			ptp_verbose_log(r, "%s: Sent %d/%d bytes\n", __func__, sent, length);
+			r->data_filled_length = sent;
+			return (int)sent;
+		}
+	}
+}
+
+int ptp_send_packet(struct PtpRuntime *r, unsigned int length) {
+	if (r->connection_type == PTP_IP) {
+		return ptpip_send_packet(r, length);
+	} else if (r->connection_type == PTP_USB || r->connection_type == PTP_IP_USB) {
+		return ptpusb_send_packet(r, length);
+	} else {
+		ptp_panic("Unknown connection type %d", r->connection_type);
+		return -1;
 	}
 }
 
@@ -144,6 +177,7 @@ int ptpip_receive_bulk_packets(struct PtpRuntime *r) {
 	return 0;
 }
 
+__attribute__((weak))
 int ptpusb_read_all_packets(struct PtpRuntime *r) {
 	r->wait_for_response = r->response_wait_default;
 	int rc;
