@@ -13,6 +13,7 @@
 #include <portabledeviceapi.h>
 #include <portabledevice.h>
 #include <cstdint>
+#include <limits.h>
 #include "libpict.h"
 #include "ptp.h"
 
@@ -29,7 +30,6 @@ DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_END_DATA_TRANSFER, 0x4d545058, 0x1a2e, 0x
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_GET_VENDOR_EXTENSION_DESCRIPTION, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 18);
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_READ_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 15);
 DEFINE_PROPERTYKEY(WPD_COMMAND_MTP_EXT_WRITE_DATA, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 16);
-
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPERATION_CODE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1001);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_OPERATION_PARAMS, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1002);
 DEFINE_PROPERTYKEY(WPD_PROPERTY_MTP_EXT_RESPONSE_CODE, 0x4d545058, 0x1a2e, 0x4106, 0xa3, 0x57, 0x77, 0x1e, 0x8, 0x19, 0xfc, 0x56, 1003);
@@ -168,16 +168,16 @@ int ptp_device_close(struct PtpRuntime *r) {
 int ptpusb_get_status(struct PtpRuntime *r) {
 	struct PtpCommPriv *priv = r->comm_priv;
 	if (priv == NULL) return PTP_IO_ERR;
-	HANDLE h = CreateFileW(priv->device_path,
+	HANDLE h = CreateFileW(
+		priv->device_path,
 		GENERIC_READ | GENERIC_WRITE,
 		FILE_SHARE_READ | FILE_SHARE_WRITE,
 		NULL,
 		OPEN_EXISTING,
 		0,
-		NULL);
-	if (h == INVALID_HANDLE_VALUE) {
-		return -1;
-	}
+		NULL
+	);
+	if (h == INVALID_HANDLE_VALUE) return -1;
 	CloseHandle(h);
 	return 0;
 }
@@ -193,10 +193,7 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
 
 	IPortableDeviceManager *pPortableDeviceManager = nullptr;
 
-	HRESULT hr = CoCreateInstance(CLSID_PortableDeviceManager,
-		NULL,
-		CLSCTX_INPROC_SERVER,
-		IID_PPV_ARGS(&pPortableDeviceManager));
+	HRESULT hr = CoCreateInstance(CLSID_PortableDeviceManager, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pPortableDeviceManager));
 	if (FAILED(hr)) {
 		ptp_error_log(r, "CoCreateInstance Error %X\n", HRESULT_FROM_WIN32(GetLastError()));
 		ptp_mutex_unlock(r);
@@ -243,6 +240,7 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
 			ptp_error_log(r, "wpd_parse_io_path");
 			continue;
 		}
+
 		struct PtpDeviceEntry *entry = &ptplist->devices[ptplist->n_devices];
 		ptplist->n_devices++;
 		entry->product_id = d.product_id;
@@ -263,6 +261,7 @@ struct PtpDeviceList *ptpusb_device_list(struct PtpRuntime *r) {
 
 int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 	if (!entry || !entry->device_handle_ptr || ptp_comm_init(r)) return PTP_OPEN_FAIL;
+
 	ptp_mutex_lock(r);
 	struct PtpCommPriv *priv = r->comm_priv;
 	LPCWSTR wszPnPDeviceID = (const wchar_t *)entry->device_handle_ptr;
@@ -310,6 +309,7 @@ int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 		if (FAILED(hr = pClientInformation->SetUnsignedIntegerValue(WPD_CLIENT_DESIRED_ACCESS, GENERIC_READ))) goto fail;
 		hr = priv->pDevice->Open(wszPnPDeviceID, pClientInformation);
 	}
+
 	if (FAILED(hr)) goto fail;
 	hr = priv->pDevice->Content(&content);
 	if (FAILED(hr)) goto fail;
@@ -319,6 +319,7 @@ int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 	if (FAILED(hr)) goto fail;
 	hr = values->GetUnsignedIntegerValue(WPD_DEVICE_TYPE, &type);
 	if (FAILED(hr)) goto fail;
+
 	// WPD_DEVICE_TYPE_GENERIC could be an unrecognized camera
 	if (type == WPD_DEVICE_TYPE_CAMERA || type == WPD_DEVICE_TYPE_GENERIC) {
 		r->io_kill_switch = 0;
@@ -327,6 +328,7 @@ int ptp_device_open(struct PtpRuntime *r, struct PtpDeviceEntry *entry) {
 	} else {
 		ptp_verbose_log(r, "Device is not a camera! (%d)\n", type);
 	}
+
 	goto done;
 fail:
 	ptp_verbose_log(r, "Failed to open WPD device (%08lx)\n", (unsigned long)hr);
@@ -475,11 +477,12 @@ static int wpd_get_data_size(struct PtpRuntime *r, uint32_t *size) {
 	struct PtpCommPriv *priv = r->comm_priv;
 	ULONGLONG total = 0;
 	HRESULT hr = priv->spResults->GetUnsignedLargeIntegerValue(WPD_PROPERTY_MTP_EXT_TRANSFER_TOTAL_DATA_SIZE, &total);
-	if (FAILED(hr) || (total != 0xffffffffULL && total > 0x7fffffc0ULL)) return -1;
+	if (FAILED(hr) || (total != 0xffffffffULL && total > INT_MAX)) return -1;
 	*size = (uint32_t)total;
 	return 0;
 }
 
+// "If the device reports unknown datasize (0xFFFFFFFF), the driver should call ReadData repeatedly until a short chunk is received"
 static int wpd_receive_do_data(struct PtpRuntime *r, struct PtpCommand *cmd, uint32_t expected) {
 	struct PtpCommPriv *priv = r->comm_priv;
 	wchar_t *pwszContext = NULL;
@@ -495,7 +498,7 @@ static int wpd_receive_do_data(struct PtpRuntime *r, struct PtpCommand *cmd, uin
 	}
 	while (unknown || total < expected) {
 		ULONG request = unknown ? chunk : expected - total;
-		if ((uint64_t)total + request > 0x7fffffc0u || ptp_buffer_resize(r, (size_t)total + request + 44)) goto done;
+		if ((uint64_t)total + request > INT_MAX || ptp_buffer_resize(r, (size_t)total + request + 44)) goto done;
 		uint8_t *buffer = r->data + 12 + total;
 		hr = priv->pDevValues->Clear();
 		hr |= priv->pDevValues->SetGuidValue(WPD_PROPERTY_COMMON_COMMAND_CATEGORY, WPD_COMMAND_MTP_EXT_READ_DATA.fmtid);
@@ -529,7 +532,7 @@ extern "C" int ptpusb_send_packet(struct PtpRuntime *r, unsigned int length) {
 	uint32_t transaction = bulk->transaction;
 	uint16_t command_code = bulk->code;
 	if (bulk->type == PTP_PACKET_TYPE_COMMAND && (bulk->code == PTP_OC_OpenSession || bulk->code == PTP_OC_CloseSession)) {
-		// WPD owns the real session. This response and its ID are local to libpict.
+		// Fake OpenSession responses since Windows owns the session
 		bulk->length = 12;
 		bulk->type = PTP_PACKET_TYPE_RESPONSE;
 		bulk->code = PTP_RC_OK;
@@ -638,5 +641,6 @@ extern "C" int ptpusb_send_packet(struct PtpRuntime *r, unsigned int length) {
 }
 
 extern "C" int ptpusb_read_all_packets(struct PtpRuntime *r) {
+	// ptpusb_send_packet handles everything
 	return 0;
 }
