@@ -1,5 +1,4 @@
-// Packet transport interface for PTPUSB, PTPIP, and PTPUSBIP - uses OS IO functions
-// For Windows MTP, this calls functions in libwpd.c
+// Packet transport interface for PTPUSB, PTPIP, and PTPUSBIP - uses IO backend
 // Copyright 2024 by Daniel C (https://github.com/petabyt/libpict)
 
 #include <stdio.h>
